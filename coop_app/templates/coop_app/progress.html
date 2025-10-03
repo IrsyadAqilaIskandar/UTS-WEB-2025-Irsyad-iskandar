@@ -1,0 +1,32 @@
+{% extends 'coop_app/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Laporan Kemajuan (UTS)</h2>
+
+  {% if staff_view %}
+    <p class="muted">Mode admin: tampilan read-only semua progress (UTS). Untuk mengedit, gunakan <a href="/admin/">Django Admin</a>.</p>
+    <ul>
+      {% for lap in laporan %}
+        <li><strong>{{ lap.mahasiswa.user.username }} ({{ lap.mahasiswa.nim }})</strong> — {{ lap.bulan }} — {{ lap.jobdesk|truncatewords:20 }} <small class="muted">({{ lap.tanggal }})</small></li>
+      {% empty %}
+        <li class="muted">Tidak ada laporan.</li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Simpan</button>
+    </form>
+    <hr>
+    <h3>Riwayat</h3>
+    <ul>
+      {% for lap in laporan %}
+        <li><strong>{{ lap.bulan }}</strong> — {{ lap.jobdesk|truncatewords:15 }} <small class="muted">({{ lap.tanggal }})</small></li>
+      {% empty %}
+        <li class="muted">Belum ada laporan.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

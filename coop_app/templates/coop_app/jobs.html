@@ -1,0 +1,47 @@
+{% extends 'coop_app/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Lowongan Tersedia</h2>
+
+  {% if staff_view %}
+    <p class="muted">Mode admin: lihat semua lowongan. Untuk mengedit, gunakan <a href="/admin/">Django Admin</a>.</p>
+  {% endif %}
+
+  {% if jobs %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Perusahaan</th>
+          <th>Posisi</th>
+          <th>Periode</th>
+          <th>Deskripsi</th>
+          {% if not staff_view %}<th>Aksi</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+          <tr>
+            <td>{{ job.perusahaan }}</td>
+            <td>{{ job.posisi }}</td>
+            <td>{{ job.periode }}</td>
+            <td>{{ job.deskripsi }}</td>
+            {% if not staff_view %}
+              <td>
+                <form method="post" action="{% url 'job_apply' job.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn">Daftar</button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Belum ada lowongan.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,52 @@
+{% extends 'coop_app/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Sertifikat Digital</h2>
+
+  {% if staff_view %}
+    <p class="muted">Mode admin: tampilan read-only semua certificate. Untuk mengedit, gunakan <a href="/admin/">Django Admin</a>.</p>
+    <ul>
+      {% for c in certs %}
+        <li>
+          <strong>{{ c.mahasiswa.user.username }} ({{ c.mahasiswa.nim }})</strong><br>
+          Program Studi: {{ c.mahasiswa.program_studi }}<br>
+          Perusahaan: {{ c.perusahaan|default:"-" }}<br>
+          Periode: {{ c.periode|default:"-" }}<br>
+          Konversi Nilai: {{ c.konversi_nilai|default:"-" }} — Mata Kuliah: {{ c.mata_kuliah }}<br>
+          {% if c.file %}<a href="{{ c.file.url }}" target="_blank">Download file sertifikat</a>{% endif %}
+        </li>
+      {% empty %}
+        <li class="muted">Belum ada sertifikat.</li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    {% if cert %}
+      <div class="certificate" style="padding:18px;border:1px dashed #ddd;border-radius:8px">
+        <h3 style="margin-top:0">Sertifikat Penyelesaian Program Coop</h3>
+        <ul>
+          <li><strong>Nama Mahasiswa:</strong> {{ cert.mahasiswa.user.get_full_name|default:cert.mahasiswa.user.username }}</li>
+          <li><strong>NIM:</strong> {{ cert.mahasiswa.nim }}</li>
+          <li><strong>Program Studi:</strong> {{ cert.mahasiswa.program_studi }}</li>
+          <li><strong>Nama Perusahaan:</strong> {{ cert.perusahaan|default:"-" }}</li>
+          <li><strong>Periode Magang:</strong> {{ cert.periode|default:"-" }}</li>
+          <li><strong>Konversi Nilai ke {{ cert.mata_kuliah }}:</strong> {{ cert.konversi_nilai|default:"-" }}</li>
+        </ul>
+
+        {% if cert.file %}
+          <p><a class="btn" href="{{ cert.file.url }}" target="_blank">Download Sertifikat (File)</a></p>
+        {% endif %}
+        {% if cert.catatan %}
+          <p class="muted">Catatan: {{ cert.catatan }}</p>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="muted">Belum ada sertifikat. Sertifikat akan diberikan oleh admin setelah laporan akhir tervalidasi.</p>
+      {% if final %}
+        <p>Anda telah mengumpulkan laporan akhir — tunggu verifikasi/admin untuk penerbitan sertifikat.</p>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+

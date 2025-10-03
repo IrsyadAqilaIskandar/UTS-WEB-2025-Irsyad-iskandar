@@ -1,0 +1,32 @@
+{% extends 'coop_app/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Laporan Akhir (UAS)</h2>
+
+  {% if staff_view %}
+    <p class="muted">Mode admin: tampilan read-only semua progress akhir (UAS). Untuk mengedit, gunakan <a href="/admin/">Django Admin</a>.</p>
+    <ul>
+      {% for lap in laporan %}
+        <li><strong>{{ lap.mahasiswa.user.username }} ({{ lap.mahasiswa.nim }})</strong> — {{ lap.tanggal }} — {{ lap.ringkasan|truncatewords:25 }}</li>
+      {% empty %}
+        <li class="muted">Belum ada laporan akhir.</li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Kirim</button>
+    </form>
+    <hr>
+    <h3>Riwayat</h3>
+    <ul>
+      {% for lap in laporan %}
+        <li>{{ lap.tanggal }} — {{ lap.ringkasan|truncatewords:20 }}</li>
+      {% empty %}
+        <li class="muted">Belum ada laporan akhir.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Program Coop - EcoConnect</title>
+  <link rel="stylesheet" href="{% static 'coop_app/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container brand">
+      <div class="brand-left">
+        <img src="{% static 'coop_app/logo.png' %}" alt="Logo Program Coop" class="header-logo">
+      </div>
+      <nav class="main-nav">
+        <a href="/">Dashboard</a>
+        <a href="/jobs/">Lowongan</a>
+        <a href="/confirm/">Konfirmasi</a>
+        <a href="/progress/">Laporan UTS</a>
+        <a href="/final/">Laporan Akhir</a>
+        <a href="/certificate/">Sertifikat</a>
+        {% if user.is_authenticated %}
+          <a href="/logout/">Logout</a>
+        {% else %}
+          <a href="/register/">Register</a>
+          <a href="/login/">Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    EcoConnect - Program Coop - Prasetiya Mulya
+  </footer>
+
+  <script src="{% static 'coop_app/app.js' %}"></script>
+</body>
+</html>
+
+

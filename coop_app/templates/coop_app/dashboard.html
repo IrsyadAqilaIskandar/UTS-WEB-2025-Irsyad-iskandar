@@ -1,0 +1,16 @@
+{% extends 'coop_app/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Dashboard</h2>
+  <p>Selamat datang di sistem Program Coop. Gunakan menu untuk navigasi.</p>
+  {% if user.is_authenticated %}
+    <div class="kv"><strong>Username:</strong> {{ user.username }}</div>
+    {% if user.mahasiswa %}
+      <div class="kv"><strong>NIM:</strong> {{ user.mahasiswa.nim }}</div>
+      <div class="kv"><strong>Program Studi:</strong> {{ user.mahasiswa.program_studi }}</div>
+    {% endif %}
+  {% else %}
+    <p><a href="{% url 'register' %}">Daftar sekarang</a> atau <a href="{% url 'login' %}">Login</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

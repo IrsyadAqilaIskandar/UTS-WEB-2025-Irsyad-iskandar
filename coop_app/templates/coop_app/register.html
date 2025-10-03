@@ -1,0 +1,27 @@
+{% extends 'coop_app/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Pendaftaran Mahasiswa</h2>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for m in messages %}
+        <li class="msg-{{ m.tags }}">{{ m }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <h4>Akun</h4>
+    {{ uform.non_field_errors }}
+    {{ uform.as_p }}
+
+    <h4>Data Mahasiswa</h4>
+    {{ mform.non_field_errors }}
+    {{ mform.as_p }}
+
+    <button class="btn" type="submit">Daftar</button>
+  </form>
+</div>
+{% endblock %}
+

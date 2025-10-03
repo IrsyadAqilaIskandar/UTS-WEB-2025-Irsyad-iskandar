@@ -1,0 +1,87 @@
+{% extends 'coop_app/base.html' %}
+
+{% block content %}
+<div class="card">
+  <h2>Konfirmasi Penerimaan Magang</h2>
+
+  {% if staff_view %}
+    <p class="muted">Mode admin: lihat semua permintaan konfirmasi magang. Untuk mengedit, gunakan <a href="/admin/">Django Admin</a>.</p>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Mahasiswa</th>
+          <th>Lowongan / Perusahaan</th>
+          <th>Periode</th>
+          <th>Status</th>
+          <th>Tanggal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in magangs %}
+        <tr>
+          <td>{{ m.mahasiswa }}</td>
+          <td>
+            {% if m.lowongan %}
+              {{ m.lowongan }}
+            {% else %}
+              {{ m.perusahaan }}
+            {% endif %}
+          </td>
+          <td>{{ m.periode|default:"-" }}</td>
+          <td>
+            {% if m.status == "pending" %}
+              <span class="status pending">Menunggu konfirmasi</span>
+            {% elif m.status == "accepted" %}
+              <span class="status accepted">Diterima</span>
+            {% elif m.status == "rejected" %}
+              <span class="status rejected">Ditolak</span>
+            {% endif %}
+          </td>
+          <td>{{ m.applied_at|date:"j M Y, H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Belum ada data konfirmasi.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% else %}
+    {% if magang %}
+      <p>Status konfirmasi magang Anda:
+        {% if magang.status == "pending" %}
+          <span class="status pending">Menunggu konfirmasi admin</span>
+        {% elif magang.status == "accepted" %}
+          <span class="status accepted">Diterima</span>
+        {% elif magang.status == "rejected" %}
+          <span class="status rejected">Ditolak</span>
+        {% endif %}
+      </p>
+      <p><strong>Periode Magang:</strong> {{ magang.periode|default:"Belum diisi" }}</p>
+      <hr>
+
+      {% if magang.status != "accepted" %}
+        <h3>Update Konfirmasi Magang</h3>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn">Simpan Konfirmasi</button>
+        </form>
+      {% else %}
+        <p class="muted">Konfirmasi Anda sudah diterima.</p>
+      {% endif %}
+
+    {% else %}
+      <p class="muted">Anda belum mengisi formulir konfirmasi magang.</p>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Kirim Konfirmasi</button>
+      </form>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+
+
+
+

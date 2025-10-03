@@ -1,0 +1,1 @@
+console.log('EcoConnect Coop - ready');

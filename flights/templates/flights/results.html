@@ -1,0 +1,24 @@
+{% extends 'flights/base.html' %}
+{% block content %}
+  <h2>Flight Results</h2>
+  {% if error %}
+    <p style="color:tomato">{{ error }}</p>
+  {% endif %}
+  {% if offers %}
+    {% for o in offers %}
+      <div class="offer">
+        <div>
+          <strong>{{ o.carrier }}</strong><br>
+          <div>Price: {{ o.price }}</div>
+          <div style="font-size:0.9em;color:#666;">ID: {{ o.id }}</div>
+        </div>
+        <div>
+          <a href="{% url 'flights:booking' o.id %}">Book</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No offers found.</p>
+  {% endif %}
+  <p><a href="{% url 'flights:search' %}">Back to Search</a></p>
+{% endblock %}

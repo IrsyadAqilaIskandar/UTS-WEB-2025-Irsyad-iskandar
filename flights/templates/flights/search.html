@@ -1,0 +1,42 @@
+{% extends 'flights/base.html' %}
+{% block content %}
+  <div class="search-box">
+    <h2>SEARCH FLIGHT</h2>
+    <form method="get" action="{% url 'flights:results' %}" id="searchForm">
+      <p>
+        {{ form.trip_type }}
+      </p>
+      <p>
+        {{ form.departure_city.label_tag }}<br>
+        {{ form.departure_city }}
+      </p>
+      <p>
+        {{ form.arrival_city.label_tag }}<br>
+        {{ form.arrival_city }}
+      </p>
+      <p>
+        {{ form.departure_date.label_tag }}<br>
+        {{ form.departure_date }}
+      </p>
+      <p id="returnDateWrapper" style="display:none;">
+        {{ form.return_date.label_tag }}<br>
+        {{ form.return_date }}
+      </p>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <script>
+    function updateReturnVisibility() {
+      const radios = document.querySelectorAll('input[name="trip_type"]');
+      let val = null;
+      radios.forEach(r => { if (r.checked) val = r.value; });
+      const wrapper = document.getElementById('returnDateWrapper');
+      if (val === 'round') wrapper.style.display = 'block'; else wrapper.style.display = 'none';
+    }
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('input[name="trip_type"]').forEach(r => r.addEventListener('change', updateReturnVisibility));
+      updateReturnVisibility();
+    });
+  </script>
+{% endblock %}

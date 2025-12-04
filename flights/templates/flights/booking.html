@@ -1,0 +1,18 @@
+{% extends 'flights/base.html' %}
+{% block content %}
+  <h2>Flight Booking</h2>
+  {% if success %}
+    <p style="color:green">Booking successful!</p>
+    <p>Booking ID: {{ booking.id }}</p>
+    <p>Passenger: {{ booking.passenger_name }}</p>
+    <p>Passport: {{ booking.passport_number }}</p>
+  {% else %}
+    <p>Offer ID: <strong>{{ offer_id }}</strong></p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Confirm Booking</button>
+    </form>
+  {% endif %}
+  <p><a href="{% url 'flights:results' %}?departure_city=&arrival_city=">Back to results</a></p>
+{% endblock %}
